@@ -58,8 +58,19 @@ void test_empty_space_and_string() {
 
     free(lexem);
 }
+
+void test_number() {
+    const char* src = "123.12\n";
+    Scanner s;
+    scanner_init(&s, src);
+
+    Token t = scanner_next(&s);
+    token_print(&t);
+
+    assert(t.type == TOKEN_NUMBER);
+}
 int main() { 
-    test_empty_space_and_string(); 
+    test_number(); 
     printf("Test passed!\n");
     return 0; 
 }

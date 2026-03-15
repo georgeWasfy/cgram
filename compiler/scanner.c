@@ -1,11 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "scanner.h"
+#include <ctype.h>
 
 // Forward declarations
 static char advance(Scanner* s);
 static void skip_whitespace(Scanner* s);
 static void scan_string(Scanner* s);
+static void scan_number(Scanner* s);
+
 
 void  scanner_init(Scanner* s, const char* source){
     if (!source || source[0] == '\0') {
@@ -37,7 +40,12 @@ Token scanner_next(Scanner* s){
         // advance the closing double quotes
         s->curr_pos++;
         s->col++;
+    } else if (isdigit(c)){
+        scan_number(s);
+        t.length = s->curr_pos - t.start;
+        t.type = TOKEN_NUMBER;
     }
+    
 
     return t;
 }
@@ -62,6 +70,19 @@ static void scan_string(Scanner* s) {
     while ((c = s->source[s->curr_pos]) != '"' ) {
         s->curr_pos++;
         s->col++;
+    }
+}
+
+static char peek(Scanner* s){
+    return s->source[s->curr_pos + 1];
+}
+
+static void scan_number(Scanner* s) {
+    char c = s->source[s->curr_pos];
+    while (isdigit(c) || (c == '.' && isdigit(peek(s)))) {
+        s->curr_pos++;
+        s->col++;
+        c = s->source[s->curr_pos];
     }
 }
 
