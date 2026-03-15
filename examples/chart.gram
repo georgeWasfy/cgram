@@ -1,0 +1,10 @@
+data: sales.csv
+aes:
+  x = date
+  y = revenue
+  color = region
+geom: line() + point()
+facet: wrap(~quarter)
+title: "Monthly Sales by Region"
+width: 800
+height: 600

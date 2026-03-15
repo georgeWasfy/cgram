@@ -1,0 +1,11 @@
+# object files
+*.o
+
+# executables
+*.out
+*.exe
+test_scanner
+
+# build folders
+build/
+bin/

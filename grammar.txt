@@ -1,0 +1,38 @@
+# grammar.txt — BNF for .gram files
+# Terminal symbols are in QUOTES; optional parts in [ ]
+
+<program>   ::= <data_stmt> NEWLINE
+                <aes_stmt>  NEWLINE
+                <geom_stmt>
+                [NEWLINE <stat_stmt>]
+                [NEWLINE <facet_stmt>]
+                [NEWLINE <scale_stmt>]*
+                [NEWLINE <label_stmt>]*
+                [NEWLINE <theme_stmt>]
+                [NEWLINE <size_stmt>]*
+
+<data_stmt>  ::= 'data' ':' FILENAME
+<filename>   ::= STRING  # must end in .csv, .tsv, or .json
+
+<aes_stmt>   ::= 'aes' ':' NEWLINE
+                 ('  ' 'x'     '=' IDENTIFIER NEWLINE)?
+                 ('  ' 'y'     '=' IDENTIFIER NEWLINE)?
+                 ('  ' 'color' '=' IDENTIFIER NEWLINE)?
+                 ('  ' 'size'  '=' IDENTIFIER NEWLINE)?
+                 ('  ' 'shape' '=' IDENTIFIER NEWLINE)?
+                 ('  ' 'alpha' '=' IDENTIFIER NEWLINE)?
+
+<geom_stmt>  ::= 'geom' ':' <geom_expr> ('+' <geom_expr>)*
+<geom_expr>  ::= <geom_type> '(' [<param_list>] ')'
+<geom_type>  ::= 'point' | 'line' | 'bar' | 'histogram' | 'smooth'
+<param_list> ::= <param> (',' <param>)*
+<param>      ::= IDENTIFIER '=' (NUMBER | STRING)
+
+<stat_stmt>  ::= 'stat' ':' ('smooth' | 'bin' | 'summary') '(' [<param_list>] ')'
+
+<facet_stmt> ::= 'facet' ':' ('wrap' '(' '~' IDENTIFIER [',' 'cols' '=' NUMBER] ')'
+              |  'grid' '(' IDENTIFIER '~' IDENTIFIER ')' )
+
+<label_stmt> ::= ('title' | 'xlab' | 'ylab') ':' STRING
+<size_stmt>  ::= ('width' | 'height') ':' NUMBER
+<theme_stmt> ::= 'theme' ':' ('minimal' | 'classic' | 'dark')
